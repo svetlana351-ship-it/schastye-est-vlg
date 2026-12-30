@@ -75,7 +75,7 @@
   /* ---- шапка: логотип, разделы, телефон с городом, кнопка (как у «Артели») -- */
   .bar { position: fixed; inset: 0 0 auto 0; z-index: 30; display: flex; align-items: center; gap: var(--v-5);
     padding: var(--v-3) var(--v-gutter);
-    background: linear-gradient(to bottom, rgb(242 238 229 / .86), rgb(242 238 229 / 0));
+    background: linear-gradient(to bottom, rgb(242 238 229 / .97) 0%, rgb(242 238 229 / .94) 50%, rgb(242 238 229 / .7) 80%, rgb(242 238 229 / 0) 100%);
     transition: background-color .3s var(--v-ease-out), box-shadow .3s var(--v-ease-out); }
   .bar.is-scrolled { background: rgb(242 238 229 / .92); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 1px 0 var(--v-hair); }
   .bar__mark { font-family: var(--v-font-display); font-weight: 600; font-size: var(--v-t-lg); letter-spacing: -.01em; text-decoration: none;
@@ -107,14 +107,12 @@
      четыре пункта с иконками под ним и действие полосой внизу */
   /* img внутри <picture> в слое: селектор движка .v-layer > img его не достаёт */
   /* параллакс движка едет только по Y, поэтому кадру нужен запас по высоте, а не по ширине */
-  .hero__back img { position: absolute; max-width: none; width: 100%; height: 112%; left: 0; top: -6%; object-fit: cover; object-position: 58% 50%; }
-  /* фото на весь экран: текст ложится на кадр, светлеет только там, где он стоит */
+  .hero__back img { position: absolute; max-width: none; width: 100%; height: 112%; left: 0; top: -6%; object-fit: cover; object-position: 20% 50%; }
+  /* фото на весь экран: кадр открыт, светлеет только мягко под текстом и под фактами */
   .hero__scrim { position: absolute; inset: 0; z-index: 2; pointer-events: none;
     background:
-      linear-gradient(to right, rgb(242 238 229 / .97) 0%, rgb(242 238 229 / .94) 30%, rgb(242 238 229 / .78) 42%, rgb(242 238 229 / .35) 52%, transparent 64%),
-      linear-gradient(to bottom, rgb(242 238 229 / .97) 0%, rgb(242 238 229 / .9) 6%, rgb(242 238 229 / .55) 12%, rgb(242 238 229 / .15) 20%, transparent 30%),
-      linear-gradient(to top, rgb(242 238 229 / .98) 0%, rgb(242 238 229 / .92) 18%, rgb(242 238 229 / .6) 32%, rgb(242 238 229 / .15) 46%, transparent 56%),
-      radial-gradient(48% 46% at 18% 36%, rgb(242 238 229 / .55) 0%, rgb(242 238 229 / .2) 55%, transparent 80%); }
+      radial-gradient(62% 64% at 20% 48%, rgb(242 238 229 / .4) 0%, rgb(242 238 229 / .34) 38%, rgb(242 238 229 / .15) 64%, transparent 82%),
+      linear-gradient(to top, rgb(242 238 229 / .98) 0%, rgb(242 238 229 / .94) 12%, rgb(242 238 229 / .9) 22%, rgb(242 238 229 / .62) 30%, rgb(242 238 229 / .2) 36%, transparent 43%); }
   .hero__copy { position: absolute; left: var(--v-gutter); right: var(--v-gutter); top: clamp(6.5rem, 20vh, 11rem); bottom: auto; z-index: 4; max-width: min(50rem, 52vw); }
   .hero__label { display: block; margin-bottom: var(--v-4); color: var(--v-accent); }
   .hero__copy .v-display { font-size: clamp(2.8rem, 1.4rem + 3.8vw, 4.5rem); line-height: 1.02; max-width: 17ch; text-wrap: balance; }
@@ -143,8 +141,8 @@
   @media (max-width: 860px) {
     .hero__back img { object-position: 50% 0%; }
     .hero__scrim { background:
-      linear-gradient(to bottom, rgb(242 238 229 / .97) 0%, rgb(242 238 229 / .93) 28%, rgb(242 238 229 / .74) 42%, rgb(242 238 229 / .38) 52%, transparent 64%),
-      linear-gradient(to top, rgb(242 238 229 / .98) 0%, rgb(242 238 229 / .93) 22%, rgb(242 238 229 / .7) 36%, rgb(242 238 229 / .34) 48%, transparent 58%); }
+      linear-gradient(to bottom, rgb(242 238 229 / .84) 0%, rgb(242 238 229 / .78) 28%, rgb(242 238 229 / .5) 42%, rgb(242 238 229 / .15) 54%, transparent 64%),
+      linear-gradient(to top, rgb(242 238 229 / .99) 0%, rgb(242 238 229 / .96) 14%, rgb(242 238 229 / .82) 28%, rgb(242 238 229 / .48) 38%, transparent 47%); }
     .hero__copy { top: clamp(4.4rem, 9vh, 5.4rem); max-width: none; }
     .hero__copy .v-display { font-size: clamp(2.4rem, 2rem + 1.4vw, 3rem); max-width: none; }
     .v-page .v-display--lg,
@@ -746,6 +744,9 @@
   @media (max-width: 1000px) {
     .v-page .map__hint { position: static; top: auto; margin-top: 60px; }
   }
+
+  /* главный лид: чуть темнее, чтобы читался на открытом фото без плотной подложки */
+  .v-page .hero__copy .v-lede { color: #321a52; }
 </style>
 </head>
 <body>
