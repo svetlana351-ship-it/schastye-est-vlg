@@ -338,7 +338,7 @@
     -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z'/%3E%3C/svg%3E") 0 0 / var(--size) var(--size) repeat-x;
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z'/%3E%3C/svg%3E") 0 0 / var(--size) var(--size) repeat-x; }
   .reviews__stars--sm { --size: .8rem; vertical-align: middle; }
-  .reviews__list { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: var(--v-6); align-items: start; }
+  .reviews__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--v-6); align-items: start; }
   .reviews__item { padding-top: var(--v-5); border-top: 1px solid var(--v-hair); }
   .reviews__item--big .reviews__text { font-family: var(--v-font-display); font-weight: 400; font-size: var(--v-t-lg); line-height: 1.38; letter-spacing: -.01em; }
   .reviews__text { text-wrap: pretty; }
@@ -844,22 +844,32 @@
     .v-page .bar .v-btn { font-size: 16px; }
   }
 
-  /* ---- подбор: светло-синие плашки под вариантами, названия групп крупнее и синие ---- */
+  /* ---- подбор: названия групп крупнее и синие ---- */
   .v-page .quiz__group legend {
     font-size: 20px;
     font-weight: 600;
     color: var(--v-heading);
     letter-spacing: normal;
   }
-  .v-page .quiz .chips {
-    background: #edf2ff;
-    border-radius: 18px;
-    padding: 12px;
-    box-shadow: inset 0 0 0 1px rgb(31 63 191 / .06);
-  }
   @media (max-width: 860px) {
     .v-page .quiz__group legend { font-size: 18px; }
-    .v-page .quiz .chips { border-radius: 16px; padding: 10px; }
+  }
+
+  /* ---- частые вопросы: букет под заголовком слева от вопросов ---- */
+  .v-page .faq::before { display: none; }
+  .v-page .faq__head {
+    --faq-bouquet: 24rem;
+    padding-bottom: var(--faq-bouquet);
+    background-image: url("assets/faq-bouquet.webp");
+    background-repeat: no-repeat;
+    background-position: center bottom;
+    background-size: min(100%, var(--faq-bouquet)) auto;
+  }
+  @media (max-width: 1000px) {
+    .v-page .faq__head { --faq-bouquet: 18rem; }
+  }
+  @media (max-width: 860px) {
+    .v-page .faq__head { --faq-bouquet: 16rem; }
   }
 </style>
 </head>
