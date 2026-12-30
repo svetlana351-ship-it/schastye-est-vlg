@@ -871,6 +871,36 @@
   @media (max-width: 860px) {
     .v-page .faq__head { --faq-bouquet: 16rem; }
   }
+
+  /* ---- сценарий: цифры ближе к тексту, шары при смене шага ---- */
+  @media (min-width: 1001px) {
+    .v-page .tl__rep > div { max-width: 56rem; }
+  }
+  .v-page .tl__balloons { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+  .v-page .tl__balloon {
+    position: absolute; left: var(--bx); top: var(--by);
+    width: var(--bw); height: var(--bh);
+    margin-left: calc(var(--bw) / -2); margin-top: calc(var(--bh) / -2);
+    border-radius: 50% 50% 46% 46%;
+    background:
+      radial-gradient(circle at 34% 24%, rgb(255 255 255 / .85) 0 7%, rgb(255 255 255 / .2) 20%, transparent 42%),
+      var(--bc);
+    box-shadow: inset -5px -7px 10px rgb(0 0 0 / .13);
+    opacity: 0;
+    animation: tl-balloon 1.9s cubic-bezier(.2, .65, .25, 1) both;
+    animation-delay: var(--delay);
+    will-change: transform, opacity;
+  }
+  .v-page .tl__balloon::after {
+    content: ""; position: absolute; left: 50%; top: 100%; width: 1px; height: 24px;
+    background: rgb(27 36 48 / .28); transform: translateX(-50%);
+  }
+  @keyframes tl-balloon {
+    0% { opacity: 0; transform: translateY(14px) scale(.45); }
+    18% { opacity: 1; transform: translateY(0) scale(1); }
+    70% { opacity: 1; transform: translateY(-90px) translateX(var(--drift)) scale(1.03); }
+    100% { opacity: 0; transform: translateY(-165px) translateX(calc(var(--drift) * 1.6)) scale(1.07); }
+  }
 </style>
 </head>
 <body>
@@ -1364,6 +1394,74 @@
       navigator.clipboard.writeText(text()).then(function () { if (copied) copied.hidden = false; }, function () {});
     });
     render();
+  })();
+
+  // Сценарий: когда меняется номер шага, вокруг него ненадолго появляются воздушные шары.
+  (function () {
+    var section = document.getElementById('scenariy');
+    var rep = section && section.querySelector('.tl__rep');
+    if (!rep) return;
+    var steps = Array.prototype.slice.call(rep.querySelectorAll(':scope > div'));
+    if (!steps.length) return;
+
+    var layer = document.createElement('span');
+    layer.className = 'tl__balloons';
+    layer.setAttribute('aria-hidden', 'true');
+    rep.appendChild(layer);
+
+    var colors = ['#1f3fbf', '#f2c230', '#e85a8a', '#3fae7a', '#a96bd6', '#f28c45'];
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var last = -1;
+
+    function spawn(step) {
+      if (reduced) return;
+      var num = step.querySelector('.tl__mins');
+      if (!num) return;
+      var nr = num.getBoundingClientRect();
+      if (nr.top < 90 || nr.bottom > window.innerHeight - 20) return;
+      var rr = rep.getBoundingClientRect();
+      var cx = nr.left - rr.left + nr.width / 2;
+      var cy = nr.top - rr.top + nr.height / 2;
+      var count = 6;
+      for (var i = 0; i < count; i++) {
+        (function (i) {
+          var b = document.createElement('span');
+          b.className = 'tl__balloon';
+          b.style.setProperty('--bx', (cx + (i - (count - 1) / 2) * 46 + (i % 2 ? 14 : -10)) + 'px');
+          b.style.setProperty('--by', (cy + (i % 3) * 9 - 16) + 'px');
+          b.style.setProperty('--bc', colors[i % colors.length]);
+          b.style.setProperty('--bw', (18 + (i % 3) * 6) + 'px');
+          b.style.setProperty('--bh', (26 + (i % 3) * 8) + 'px');
+          b.style.setProperty('--delay', (i * 55) + 'ms');
+          b.style.setProperty('--drift', ((i % 2 ? 1 : -1) * (12 + i * 5)) + 'px');
+          layer.appendChild(b);
+          window.setTimeout(function () { b.remove(); }, 2500 + i * 55);
+        })(i);
+      }
+    }
+
+    function check() {
+      var rect = section.getBoundingClientRect();
+      if (rect.bottom < -window.innerHeight * 0.25 || rect.top > window.innerHeight * 1.28) return;
+      var best = -1, bestOpacity = 0;
+      for (var i = 0; i < steps.length; i++) {
+        var o = parseFloat(window.getComputedStyle(steps[i]).opacity) || 0;
+        if (o > bestOpacity) { bestOpacity = o; best = i; }
+      }
+      if (bestOpacity < 0.55) return;
+      if (last === -1) { last = best; return; }
+      if (best !== last) { last = best; spawn(steps[best]); }
+    }
+
+    var ticking = false;
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(function () { ticking = false; check(); });
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    onScroll();
   })();
 </script>
 </body>
