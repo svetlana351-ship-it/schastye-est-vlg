@@ -844,58 +844,22 @@
     .v-page .bar .v-btn { font-size: 16px; }
   }
 
-  /* ---- подбор: категории на плашках, синие названия, синий ховер ---- */
+  /* ---- подбор: светло-синие плашки под вариантами, названия групп крупнее и синие ---- */
   .v-page .quiz__group legend {
-    font-size: 18px;
+    font-size: 20px;
     font-weight: 600;
     color: var(--v-heading);
     letter-spacing: normal;
   }
-  .v-page .chip {
-    min-height: 48px;
-    padding: 0.45em 1.15em;
-    background: var(--v-surface);
-    box-shadow: inset 0 0 0 1px var(--v-hair-strong), var(--v-e1);
-    font-size: 20px;
-    line-height: 1.25;
-    font-weight: 500;
-    color: var(--v-heading);
-    transition: background-color .16s var(--v-ease-out), color .16s var(--v-ease-out), box-shadow .16s var(--v-ease-out);
-  }
-  .v-page .chip:hover {
-    background: #e8eeff;
-    background-image: none;
-    color: #10246f;
-    box-shadow: inset 0 0 0 1px var(--v-accent), 0 2px 8px rgb(31 63 191 / .12);
-  }
-  .v-page .chip[aria-pressed="true"] {
-    background: var(--v-accent);
-    color: var(--v-accent-ink);
-    box-shadow: inset 0 0 0 1px var(--v-accent), var(--v-e1);
-  }
-  .v-page .chip[aria-pressed="true"]:hover {
-    background: var(--v-accent);
-    background-image: none;
-    color: var(--v-accent-ink);
-    box-shadow: inset 0 0 0 1px var(--v-accent), var(--v-e1);
-  }
-  @media (hover: none) and (pointer: coarse) {
-    .v-page .chip:active {
-      background: #e8eeff;
-      background-image: none;
-      color: #10246f;
-      box-shadow: inset 0 0 0 1px var(--v-accent), var(--v-e1);
-    }
-    .v-page .chip[aria-pressed="true"]:active {
-      background: var(--v-accent);
-      background-image: none;
-      color: var(--v-accent-ink);
-      box-shadow: inset 0 0 0 1px var(--v-accent), var(--v-e1);
-    }
+  .v-page .quiz .chips {
+    background: #edf2ff;
+    border-radius: 18px;
+    padding: 12px;
+    box-shadow: inset 0 0 0 1px rgb(31 63 191 / .06);
   }
   @media (max-width: 860px) {
-    .v-page .quiz__group legend { font-size: 16px; }
-    .v-page .chip { min-height: 46px; font-size: 18px; padding: 0.4em 1em; }
+    .v-page .quiz__group legend { font-size: 18px; }
+    .v-page .quiz .chips { border-radius: 16px; padding: 10px; }
   }
 </style>
 </head>
