@@ -858,18 +858,12 @@
   /* ---- частые вопросы: букет под заголовком слева от вопросов ---- */
   .v-page .faq::before { display: none; }
   .v-page .faq__head {
-    --faq-bouquet: 24rem;
-    padding-bottom: var(--faq-bouquet);
-    background-image: url("assets/faq-bouquet.webp");
+    --faq-bouquet: 30rem;
+    padding-bottom: min(100%, var(--faq-bouquet));
+    background-image: url("assets/faq-bouquet-2.webp");
     background-repeat: no-repeat;
     background-position: center bottom;
     background-size: min(100%, var(--faq-bouquet)) auto;
-  }
-  @media (max-width: 1000px) {
-    .v-page .faq__head { --faq-bouquet: 18rem; }
-  }
-  @media (max-width: 860px) {
-    .v-page .faq__head { --faq-bouquet: 16rem; }
   }
 
   /* ---- сценарий: цифры ближе к тексту, шары при смене шага ---- */
@@ -887,19 +881,21 @@
       var(--bc);
     box-shadow: inset -5px -7px 10px rgb(0 0 0 / .13);
     opacity: 0;
-    animation: tl-balloon 1.9s cubic-bezier(.2, .65, .25, 1) both;
+    animation: tl-balloon 3.3s cubic-bezier(.22, .61, .36, 1) both;
     animation-delay: var(--delay);
     will-change: transform, opacity;
   }
   .v-page .tl__balloon::after {
-    content: ""; position: absolute; left: 50%; top: 100%; width: 1px; height: 24px;
+    content: ""; position: absolute; left: 50%; top: 100%; width: 1px; height: 30px;
     background: rgb(27 36 48 / .28); transform: translateX(-50%);
   }
   @keyframes tl-balloon {
-    0% { opacity: 0; transform: translateY(14px) scale(.45); }
-    18% { opacity: 1; transform: translateY(0) scale(1); }
-    70% { opacity: 1; transform: translateY(-90px) translateX(var(--drift)) scale(1.03); }
-    100% { opacity: 0; transform: translateY(-165px) translateX(calc(var(--drift) * 1.6)) scale(1.07); }
+    0% { opacity: 0; transform: translate3d(0, 20px, 0) scale(.55); }
+    14% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    38% { opacity: 1; transform: translate3d(calc(var(--drift) * .35), -55px, 0) scale(1.015); }
+    64% { opacity: 1; transform: translate3d(calc(var(--drift) * .78), -125px, 0) scale(1.025); }
+    86% { opacity: .85; transform: translate3d(var(--drift), -185px, 0) scale(1.035); }
+    100% { opacity: 0; transform: translate3d(calc(var(--drift) * 1.3), -230px, 0) scale(1.05); }
   }
 </style>
 </head>
@@ -1423,19 +1419,21 @@
       var cx = nr.left - rr.left + nr.width / 2;
       var cy = nr.top - rr.top + nr.height / 2;
       var count = 6;
+      var widths = [26, 36, 44, 52, 32, 42];
       for (var i = 0; i < count; i++) {
         (function (i) {
           var b = document.createElement('span');
           b.className = 'tl__balloon';
-          b.style.setProperty('--bx', (cx + (i - (count - 1) / 2) * 46 + (i % 2 ? 14 : -10)) + 'px');
-          b.style.setProperty('--by', (cy + (i % 3) * 9 - 16) + 'px');
+          var w = widths[i % widths.length];
+          b.style.setProperty('--bx', (cx + (i - (count - 1) / 2) * 56 + (i % 2 ? 16 : -12)) + 'px');
+          b.style.setProperty('--by', (cy + (i % 3) * 10 - 20) + 'px');
           b.style.setProperty('--bc', colors[i % colors.length]);
-          b.style.setProperty('--bw', (18 + (i % 3) * 6) + 'px');
-          b.style.setProperty('--bh', (26 + (i % 3) * 8) + 'px');
-          b.style.setProperty('--delay', (i * 55) + 'ms');
-          b.style.setProperty('--drift', ((i % 2 ? 1 : -1) * (12 + i * 5)) + 'px');
+          b.style.setProperty('--bw', w + 'px');
+          b.style.setProperty('--bh', Math.round(w * 1.35) + 'px');
+          b.style.setProperty('--delay', (i * 70) + 'ms');
+          b.style.setProperty('--drift', ((i % 2 ? 1 : -1) * (18 + i * 6)) + 'px');
           layer.appendChild(b);
-          window.setTimeout(function () { b.remove(); }, 2500 + i * 55);
+          window.setTimeout(function () { b.remove(); }, 3600 + i * 70);
         })(i);
       }
     }
