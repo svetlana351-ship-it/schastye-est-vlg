@@ -18,6 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="image" href="assets/hero-m.webp" media="(max-width: 860px)" fetchpriority="high">
 <link rel="preload" as="image" href="assets/hero.webp" media="(min-width: 861px)" fetchpriority="high">
+<link rel="preload" href="assets/fonts/Alantal.otf" as="font" type="font/otf" crossorigin>
 <link rel="preload" href="assets/fonts/Bainsley_Bold.otf" as="font" type="font/otf" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,6 +39,13 @@
   @font-face {
     font-family: "Bainsley Italic";
     src: url("assets/fonts/Bainsley_Italic.otf") format("opentype");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Alantal";
+    src: url("assets/fonts/Alantal.otf") format("opentype");
     font-style: normal;
     font-weight: 400;
     font-display: swap;
@@ -107,12 +115,18 @@
      четыре пункта с иконками под ним и действие полосой внизу */
   /* img внутри <picture> в слое: селектор движка .v-layer > img его не достаёт */
   /* параллакс движка едет только по Y, поэтому кадру нужен запас по высоте, а не по ширине */
-  .hero__back img { position: absolute; max-width: none; width: 100%; height: 112%; left: 0; top: -6%; object-fit: cover; object-position: 20% 50%; }
+  .hero__back img { position: absolute; max-width: none; width: 100%; height: 112%; left: 0; top: -6%; object-fit: cover; object-position: 20% 0%; }
   /* фото на весь экран: кадр открыт, светлеет только мягко под текстом и под фактами */
   .hero__scrim { position: absolute; inset: 0; z-index: 2; pointer-events: none;
     background:
-      radial-gradient(62% 64% at 20% 48%, rgb(242 238 229 / .4) 0%, rgb(242 238 229 / .34) 38%, rgb(242 238 229 / .15) 64%, transparent 82%),
-      linear-gradient(to top, rgb(242 238 229 / .98) 0%, rgb(242 238 229 / .94) 12%, rgb(242 238 229 / .9) 22%, rgb(242 238 229 / .62) 30%, rgb(242 238 229 / .2) 36%, transparent 43%); }
+      radial-gradient(62% 64% at 20% 48%, rgb(242 238 229 / .4) 0%, rgb(242 238 229 / .34) 38%, rgb(242 238 229 / .15) 64%, transparent 82%); }
+  /* низ светлеет только под фактами и кнопкой; справа внизу фото остаётся открытым */
+  .hero__scrim::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(to top, rgb(242 238 229 / .98) 0%, rgb(242 238 229 / .94) 12%, rgb(242 238 229 / .9) 22%, rgb(242 238 229 / .62) 30%, rgb(242 238 229 / .2) 36%, transparent 43%);
+    -webkit-mask-image: linear-gradient(to right, #000 0%, #000 72%, transparent 94%);
+    mask-image: linear-gradient(to right, #000 0%, #000 72%, transparent 94%);
+  }
   .hero__copy { position: absolute; left: var(--v-gutter); right: var(--v-gutter); top: clamp(6.5rem, 20vh, 11rem); bottom: auto; z-index: 4; max-width: min(50rem, 52vw); }
   .hero__label { display: block; margin-bottom: var(--v-4); color: var(--v-accent); }
   .hero__copy .v-display { font-size: clamp(2.8rem, 1.4rem + 3.8vw, 4.5rem); line-height: 1.02; max-width: 17ch; text-wrap: balance; }
@@ -141,7 +155,7 @@
   @media (max-width: 860px) {
     .hero__back img { object-position: 50% 0%; }
     .hero__scrim { background:
-      linear-gradient(to bottom, rgb(242 238 229 / .84) 0%, rgb(242 238 229 / .78) 28%, rgb(242 238 229 / .5) 42%, rgb(242 238 229 / .15) 54%, transparent 64%),
+      linear-gradient(to bottom, rgb(242 238 229 / .9) 0%, rgb(242 238 229 / .84) 28%, rgb(242 238 229 / .58) 42%, rgb(242 238 229 / .2) 54%, transparent 64%),
       linear-gradient(to top, rgb(242 238 229 / .99) 0%, rgb(242 238 229 / .96) 14%, rgb(242 238 229 / .82) 28%, rgb(242 238 229 / .48) 38%, transparent 47%); }
     .hero__copy { top: clamp(4.4rem, 9vh, 5.4rem); max-width: none; }
     .hero__copy .v-display { font-size: clamp(2.4rem, 2rem + 1.4vw, 3rem); max-width: none; }
@@ -745,8 +759,90 @@
     .v-page .map__hint { position: static; top: auto; margin-top: 60px; }
   }
 
-  /* главный лид: чуть темнее, чтобы читался на открытом фото без плотной подложки */
+  /* ---- типографика 30.12.2026: Alantal, H1 80 / H2 56 / H3 40, текст 24 / 18 / 14 ---- */
+  .v-page {
+    --v-t-xs: 14px;
+    --v-t-sm: 14px;
+    --v-t-base: 18px;
+    --v-t-lg: 24px;
+  }
+  .v-page h1,
+  .v-page h2,
+  .v-page h3,
+  .v-page .v-display {
+    font-family: "Alantal", "Bainsley Bold", "Geologica", "Segoe UI", system-ui, sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+  .v-page h2.v-display { font-size: 56px; line-height: 1.04; letter-spacing: -.02em; }
+  .v-page h3 { font-size: 40px; line-height: 1.1; letter-spacing: -.02em; }
+  .v-page .hero__copy { max-width: min(50rem, 72vw); }
+  .v-page .hero__copy .v-display { font-size: clamp(4rem, 6.5vw, 5rem); line-height: 1.02; max-width: none; letter-spacing: -.035em; }
+  .v-page .v-lede,
+  .v-page .hero__copy .v-lede { font-size: 24px; }
   .v-page .hero__copy .v-lede { color: #321a52; }
+  .v-page .hero__tel { font-size: 18px; }
+  .v-page .hero__note { margin-left: 0; }
+  @media (max-width: 1150px) { .v-page .hero__note { display: none; } }
+  .v-page .prog__rows p { font-size: 18px; }
+  .v-page .reviews__text,
+  .v-page .reviews__item--big .reviews__text {
+    font-size: 18px;
+    line-height: 1.6;
+  }
+  .v-page .reviews__item--big .reviews__text {
+    font-family: var(--v-font-text);
+    font-weight: 400;
+    letter-spacing: normal;
+  }
+  /* мелкий текст: 14 px */
+  .v-page .poka__fig figcaption,
+  .v-page .prog__terms li,
+  .v-page .show__note,
+  .v-page .quiz__summary,
+  .v-page .quiz__hint,
+  .v-page .space__facts span,
+  .v-page .space__hint,
+  .v-page .reviews__meta,
+  .v-page .reviews__rating,
+  .v-page .reviews__fact,
+  .v-page .close__hint,
+  .v-page .close__meta,
+  .v-page .foot,
+  .v-page .map__facts span,
+  .v-page .map__hint { font-size: 14px; }
+  .v-page .v-label,
+  .v-page .close__meta b,
+  .v-page .prog__rows .sum small,
+  .v-page .tl__time,
+  .v-page .bar__tel small { font-size: 14px; }
+  @media (max-width: 860px) {
+    .v-page {
+      --v-t-xs: 14px;
+      --v-t-sm: 14px;
+      --v-t-base: 16px;
+      --v-t-lg: 18px;
+    }
+    .v-page .hero__copy { max-width: none; }
+    .v-page .hero__copy .v-display { font-size: clamp(2.1rem, 1.55rem + 2.4vw, 2.25rem); }
+    .v-page h2.v-display { font-size: 28px; line-height: 1.06; }
+    .v-page h3 { font-size: 22px; line-height: 1.12; }
+    .v-page .v-lede,
+    .v-page .hero__copy .v-lede { font-size: 18px; }
+    .v-page .hero__scrim::after { display: none; }
+    .v-page .hero__tel { font-size: 16px; }
+    .v-page .turn__text { font-size: 18px; }
+    .v-page .poka__rows p,
+    .v-page .tl__rep p,
+    .v-page .faq__item p,
+    .v-page .prog__rows p,
+    .v-page .show__rows,
+    .v-page .show__rows li,
+    .v-page .reviews__text,
+    .v-page .reviews__item--big .reviews__text,
+    .v-page .faq__item summary,
+    .v-page .bar .v-btn { font-size: 16px; }
+  }
 </style>
 </head>
 <body>
@@ -774,19 +870,19 @@
   <main>
 
     <!-- 1 · УЗНАВАНИЕ: зал перед приходом гостей, меню, факты, полоса действия -->
-    <section id="top" data-v-act="pin" data-v-span="2" data-v-drift="#f2eee5" aria-label="Праздники и сюрпризы под ключ в Волгограде">
+    <section id="top" data-v-act="pin" data-v-span="2" data-v-drift="#f2eee5" aria-label="Праздники и сюрпризы под ключ">
       <div data-v-stage>
         <div class="v-layer hero__back" data-v-parallax="-0.55">
           <picture>
             <source media="(max-width: 860px)" srcset="assets/hero-m.webp">
-            <img src="assets/hero.webp" alt="Пара на катере ест арбуз на фоне моря" width="1600" height="900" fetchpriority="high">
+            <img src="assets/hero.webp" alt="Пара на катере ест арбуз на фоне моря" width="1800" height="1040" fetchpriority="high">
           </picture>
         </div>
         <div class="hero__scrim" aria-hidden="true"></div>
 
         <div class="hero__copy" data-v-cue="0 0.86 0 0.12">
           <span class="v-label hero__label">Студия креатива · Волгоград</span>
-          <h1 class="v-display v-display--xl" data-v-kinetic="lines">Праздники и сюрпризы под ключ в Волгограде</h1>
+          <h1 class="v-display v-display--xl" data-v-kinetic="lines">Праздники и сюрпризы под ключ</h1>
           <p class="v-lede">Организуем свадьбы, романтические вечера и дни рождения, придумываем креативные подарки и розыгрыши. Берём на себя сценарий, подрядчиков и день события.</p>
         </div>
 
